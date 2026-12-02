@@ -1,4 +1,5 @@
 import { ofertas, solicitudes, categorias, filtrar } from './catalogo.mjs';
+import { fotografia, categoriasFoto } from './fotos.mjs';
 
 const q = id => document.getElementById(id);
 const titulo = {oferta:"Cosecha en venta",solicitud:"Solicitud de compra"};
@@ -20,7 +21,7 @@ function detalles(x){
 }
 function tarjeta(x,i) {
   const localidad=x.perfil?`${x.perfil} · ${x.municipio}`:x.municipio;
-  return `<article class="tarjeta"><div class="ilustracion"><img ${i>=6?'loading="lazy"':''} src="./assets/${h(x.arte)}.svg" alt="" width="400" height="230"><span class="tipo">${titulo[x.tipo]}</span></div><div class="cuerpo"><div class="linea">${h(x.categoria)}</div><h3>${h(x.producto)}</h3><p class="meta">${h(localidad)}</p>${detalles(x)}<button class="detalle-btn" type="button" aria-label="Ver detalle: ${h(x.producto)}" data-id="${h(x.id)}">Ver detalle <span aria-hidden="true">↗</span></button></div></article>`;
+  return `<article class="tarjeta"><div class="ilustracion" style="${h(fotografia(x.producto,x.categoria))}"><span class="tipo">${titulo[x.tipo]}</span></div><div class="cuerpo"><div class="linea">${h(x.categoria)}</div><h3>${h(x.producto)}</h3><p class="meta">${h(localidad)}</p>${detalles(x)}<button class="detalle-btn" type="button" aria-label="Ver detalle: ${h(x.producto)}" data-id="${h(x.id)}">Ver detalle <span aria-hidden="true">↗</span></button></div></article>`;
 }
 for(const cat of categorias) ui.categoria.add(new Option(cat,cat));
 ui.ofertas.querySelector("span").textContent=ofertas.length;
@@ -69,3 +70,20 @@ ui.tarjetas.addEventListener("click",ev=>{
 });
 ui.detalle.addEventListener("close",()=>previo?.focus());
 prepararFiltros();pintar();
+
+const galeria=q("galeria");
+for(const [i,cat] of ["Hojas","Frutos","Raíces","Hierbas","Otros"].entries()){
+  const boton=document.createElement("button"); boton.type="button";
+  boton.innerHTML=`<img src="./assets/fotos/${categoriasFoto[cat]}.webp" alt="" loading="lazy"><span class="galeria-numero">0${i+1}</span><span class="galeria-nombre">${h(cat)} <b aria-hidden="true">↗</b></span>`;
+  boton.addEventListener("click",()=>{
+    elegir("oferta"); ui.buscar.value=""; ui.municipio.value=""; ui.categoria.value=cat; ui.orden.value="destacados"; filtrarVista(); q("catalogo").scrollIntoView();
+  });
+  galeria.append(boton);
+}
+q("buscar-portada").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  elegir("oferta"); ui.categoria.value=""; ui.municipio.value=""; ui.buscar.value=q("producto-portada").value; filtrarVista(); q("catalogo").scrollIntoView();
+});
+document.querySelectorAll("[data-vista]").forEach(a=>a.addEventListener("click",()=>elegir(a.dataset.vista)));
+
+q("total-cosechas").textContent=ofertas.length; q("total-solicitudes").textContent=solicitudes.length;

@@ -11,20 +11,31 @@
 <a class="salto" href="#catalogo">Saltar al catálogo</a>
 <header class="barra"><div class="marco navegacion">
 <a class="marca" href="./" aria-label="Huerta Directa, inicio"><img src="./assets/hoja.svg" width="39" height="39" alt=""><span>Huerta<span>Directa</span><small>MERCADO AGRÍCOLA DE PUEBLA</small></span></a>
-<nav aria-label="Secciones"><a href="#catalogo">Explorar catálogo <span aria-hidden="true">↘</span></a></nav>
+<nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#catalogo" data-vista="oferta">Explorar cosechas</a><a href="#catalogo" data-vista="solicitud">Compradores buscan</a></nav>
 </div></header>
 <main>
-<section class="portada" aria-labelledby="titular">
+<section id="inicio" class="portada" aria-labelledby="titular">
 <div class="marco portada-grid">
-<div class="intro"><div class="ceja"><i></i> HECHO PARA EL CAMPO POBLANO</div><h1 id="titular">Del campo <em>a tu mesa.</em></h1>
-<p>Cosechas de temporada y lo que buscan restaurantes, comercios y cocinas. Encuentra coincidencias por producto, municipio y volumen.</p><a class="primario" href="#catalogo">Explorar el mercado <span aria-hidden="true">↘</span></a></div>
-<div class="huerta-imagen" role="img" aria-label="Vista de una huerta con cultivos en surcos"><span>PUEBLA, MÉXICO</span></div>
+<div class="intro"><div class="ceja"><i></i> MERCADO DIRECTO DE HORTALIZAS</div>
+<h1 id="titular">Del campo a <em>quien lo necesita.</em></h1>
+<p>Encuentra cosechas cercanas y explora lo que buscan cocinas y comercios. Precio, cantidad y municipio, claros desde el inicio.</p>
+<form id="buscar-portada" class="buscar-portada" role="search">
+<label for="producto-portada">¿Qué hortaliza buscas?</label><div><input id="producto-portada" type="search" maxlength="80" placeholder="Ej. jitomate, zanahoria, lechuga"><button type="submit">Buscar cosechas <span aria-hidden="true">→</span></button></div>
+</form>
+<div class="portada-pie"><span>Explora cosechas</span><span>Compara volúmenes</span><span>Encuentra coincidencias</span></div>
 </div>
+<div class="huerta-imagen"><img src="./assets/fotos/hero-harvest.webp" alt="" fetchpriority="high" width="1672" height="941"><span>Cosecha local · trato directo</span></div>
+</div>
+</section>
+<section class="galeria marco" aria-labelledby="titulo-galeria">
+<div><div class="ceja"><i></i> DESDE LA COSECHA</div><h2 id="titulo-galeria">Encuentra lo que buscas.</h2></div>
+<div class="galeria-grid" id="galeria"></div>
 </section>
 <section id="catalogo" class="marco catalogo" aria-labelledby="titulo-catalogo">
 <div class="encabezado"><div><div class="ceja"><i></i> DEL SURCO AL MERCADO</div><h2 id="titulo-catalogo">Explora el mercado</h2></div>
 <p class="aclaracion"><strong>Presentación del proyecto.</strong> Ofertas y solicitudes ilustrativas, sin pedidos ni pagos reales.</p></div>
-<div class="vistas" role="group" aria-label="Tipo de publicaciones"><button type="button" id="ofertas" aria-pressed="true">Cosechas en venta <span></span></button><button type="button" id="solicitudes" aria-pressed="false">Solicitudes de compra <span></span></button></div>
+<div class="vistas" role="group" aria-label="Tipo de publicaciones"><button type="button" id="ofertas" aria-pressed="true">Cosechas disponibles <span></span></button><button type="button" id="solicitudes" aria-pressed="false">Compradores buscan <span></span></button></div>
+<div class="mosaico-mercado"><div class="mosaico-texto"><div class="ceja"><i></i> DE PRODUCTORES A COMPRADORES</div><h3>Un mercado que ya puedes recorrer.</h3><p>Cosechas de temporada y lo que busca cada tipo de comprador en Puebla.</p><div class="mosaico-numeros"><span><b id="total-cosechas"></b> cosechas</span><span><b id="total-solicitudes"></b> solicitudes</span></div></div><div class="mosaico-fotos" aria-hidden="true"><img src="./assets/fotos/frutos.webp" alt="" loading="lazy"><img src="./assets/fotos/hojas.webp" alt="" loading="lazy"><img src="./assets/fotos/raices.webp" alt="" loading="lazy"></div></div>
 <div class="controles">
 <label>Buscar producto<input id="buscar" type="search" placeholder="Ej. jitomate, cilantro o Atlixco"></label>
 <label>Categoría<select id="categoria"><option value="">Todas las categorías</option></select></label>
