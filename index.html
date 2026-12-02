@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Huerta Directa, un proyecto de catálogo agrícola de Puebla. Explora cosechas y solicitudes de compra en una presentación sin transacciones.">
+<meta name="theme-color" content="#f7f6ef">
+<title>Huerta Directa · Cosechas y solicitudes en Puebla</title>
+<link rel="icon" href="./assets/hoja.svg" type="image/svg+xml"><link rel="stylesheet" href="./estilos.css"><script type="module" src="./mercado.mjs"></script>
+</head>
+<body>
+<a class="salto" href="#catalogo">Saltar al catálogo</a>
+<header class="barra"><div class="marco navegacion">
+<a class="marca" href="./" aria-label="Huerta Directa, inicio"><img src="./assets/hoja.svg" width="39" height="39" alt=""><span>Huerta<span>Directa</span><small>MERCADO AGRÍCOLA DE PUEBLA</small></span></a>
+<nav aria-label="Secciones"><a href="#catalogo">Explorar catálogo <span aria-hidden="true">↘</span></a></nav>
+</div></header>
+<main>
+<section class="portada" aria-labelledby="titular">
+<div class="marco portada-grid">
+<div class="intro"><div class="ceja"><i></i> HECHO PARA EL CAMPO POBLANO</div><h1 id="titular">Del campo <em>a tu mesa.</em></h1>
+<p>Cosechas de temporada y lo que buscan restaurantes, comercios y cocinas. Encuentra coincidencias por producto, municipio y volumen.</p><a class="primario" href="#catalogo">Explorar el mercado <span aria-hidden="true">↘</span></a></div>
+<div class="huerta-imagen" role="img" aria-label="Vista de una huerta con cultivos en surcos"><span>PUEBLA, MÉXICO</span></div>
+</div>
+</section>
+<section id="catalogo" class="marco catalogo" aria-labelledby="titulo-catalogo">
+<div class="encabezado"><div><div class="ceja"><i></i> DEL SURCO AL MERCADO</div><h2 id="titulo-catalogo">Explora el mercado</h2></div>
+<p class="aclaracion"><strong>Presentación del proyecto.</strong> Ofertas y solicitudes ilustrativas, sin pedidos ni pagos reales.</p></div>
+<div class="vistas" role="group" aria-label="Tipo de publicaciones"><button type="button" id="ofertas" aria-pressed="true">Cosechas en venta <span></span></button><button type="button" id="solicitudes" aria-pressed="false">Solicitudes de compra <span></span></button></div>
+<div class="controles">
+<label>Buscar producto<input id="buscar" type="search" placeholder="Ej. jitomate, cilantro o Atlixco"></label>
+<label>Categoría<select id="categoria"><option value="">Todas las categorías</option></select></label>
+<label>Municipio<select id="municipio"><option value="">Todos los municipios</option></select></label>
+<label>Ordenar<select id="orden"><option value="destacados">Destacados</option><option value="producto">Producto A–Z</option><option value="precio">Precio unitario menor</option></select></label>
+</div>
+<div class="resultados"><p id="estado" role="status"></p><button id="limpiar" class="texto-boton" type="button" hidden>Limpiar filtros</button></div>
+<div class="tarjetas" id="tarjetas"></div>
+<div class="mas"><button type="button" id="mas" hidden>Mostrar más <span aria-hidden="true">↓</span></button></div>
+<noscript>Activa JavaScript para explorar y filtrar el catálogo.</noscript>
+</section>
+</main>
+<footer><div class="marco pie"><div><strong>Huerta Directa</strong><p>Un proyecto de mercado agrícola local.</p></div><a href="#titular">Volver al inicio ↑</a></div></footer>
+<dialog id="detalle" aria-labelledby="titulo-detalle"><form method="dialog"><button class="cerrar" type="submit" aria-label="Cerrar detalle">×</button></form><div id="contenido-detalle"></div></dialog>
+</body></html>
