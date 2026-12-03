@@ -5,41 +5,30 @@
 <meta name="description" content="HuertaWeb, un proyecto de catálogo agrícola de Puebla. Explora cosechas y solicitudes de compra en una presentación sin transacciones.">
 <meta name="theme-color" content="#f7f6ef">
 <title>HuertaWeb · Cosechas y solicitudes en Puebla</title>
-<link rel="icon" href="./assets/hoja.svg" type="image/svg+xml"><link rel="stylesheet" href="./estilos.css"><script type="module" src="./mercado.mjs"></script>
+<link rel="icon" href="./assets/hoja.svg" type="image/svg+xml"><link rel="stylesheet" href="./estilos.css"><script type="module" src="./mercado.mjs?v=movimientos-1"></script>
 <style>
-.seg {margin-block:clamp(3rem,7vw,7rem);scroll-margin-top:6rem;color:#20352b;}
-.seg-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:1.5rem;}
-.seg-intro h2{font:normal clamp(2.05rem,4.2vw,3.6rem)/1.04 Georgia,serif;letter-spacing:-.045em;margin:.4rem 0 .55rem}
-.seg-intro p{max-width:43rem;margin:0;color:#495b4f;font-size:1rem;line-height:1.55}
-.seg-intro aside{padding:.85rem 1rem;border:1px solid #cdd5c5;border-radius:.8rem;background:#eef2e7;min-width:15rem}
-.seg-intro aside strong,.seg-intro aside span{display:block;line-height:1.4}.seg-intro aside span{font-size:.875rem;color:#495b4f}
-.seg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.seg-card{display:flex;flex-direction:column;padding:clamp(1rem,1.6vw,1.45rem);background:#fffdf7;border-radius:1.15rem;border:1px solid #d6ddd0;box-shadow:0 10px 26px -22px #263a26}
-.seg .seg-cardtop{position:static;background:none;border:0;box-shadow:none;display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:2rem}
-.seg-folio{font:650 .88rem/1.3 system-ui;letter-spacing:.04em;color:#495b4f}
-.seg-status{padding:.33rem .55rem;border-radius:99rem;background:#eaf0e4;color:#214630;font-size:.86rem;font-weight:700;line-height:1.2;text-align:center}
-.seg-status.estado-2{background:#e5edf5;color:#29486b}
-.seg-card h3{font:normal 1.72rem/1.1 Georgia,serif;letter-spacing:-.02em;margin:.8rem 0 .2rem}
-.seg-ruta{color:#495b4f;font-size:.9rem;margin:0 0 .9rem}
-.seg-acuerdo{background:#f0f2e9;border-radius:.7rem;padding:.7rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
-.seg-acuerdo span,.seg-roles dt,.seg-pago span{display:block;font-size:.85rem;color:#495b4f}
-.seg-acuerdo p{margin:.15rem 0 0;font-size:.91rem}.seg-acuerdo strong{font-variant-numeric:tabular-nums}
-.seg-roles{min-height:3.35rem;padding:0;margin:.9rem 0;display:grid;gap:.5rem}
-.seg-roles div{display:grid;grid-template-columns:4.2rem 1fr;align-items:baseline;gap:.3rem}
-.seg-roles dd{margin:0;font-size:.9rem;line-height:1.4}
-.seg-linea{list-style:none;margin:.15rem 0 1rem;padding:0}
-.seg-linea li{position:relative;display:grid;grid-template-columns:1.35rem 1fr;gap:.55rem;padding:0 0 .65rem}
-.seg-linea li:not(:last-child)::after{content:'';position:absolute;left:.58rem;top:1.25rem;bottom:0;border-left:2px solid #dbe3d6}
-.seg-marca{box-sizing:border-box;width:1.25rem;height:1.25rem;display:grid;place-content:center;border:1px solid #b1bdaf;border-radius:50%;background:#fffdf7;font-size:.82rem;line-height:1;}
-.seg-linea .hecho .seg-marca{background:#234a34;border-color:#234a34;color:white}
-.seg-linea .curso .seg-marca{background:#e5edf5;color:#214b77;border-color:#5b7d9d}
-.seg-linea strong{font-size:.93rem}.seg-linea p{margin:.12rem 0 0;color:#495b4f;font-size:.875rem;line-height:1.4}
-.seg-pago{min-height:7rem;margin-top:auto;padding:.7rem .78rem;border:1px solid #d6ddd0;border-radius:.75rem;background:#f6f3e9}
-.seg-pago.estado-2{background:#fcf2dc}.seg-pago.estado-4{background:#edf3e8}
-.seg-pago strong{display:block;margin:.17rem 0}.seg-pago p{margin:0;font-size:.875rem;line-height:1.4;color:#495b4f}
-@media (max-width:1000px){.seg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:650px){.navegacion nav{flex-wrap:wrap;justify-content:flex-start;column-gap:.85rem;row-gap:0}.seg-intro{display:grid;gap:.9rem}.seg-intro aside{min-width:0}.seg-grid{grid-template-columns:1fr}.seg-card{padding:1.05rem}}
-@media print{.seg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.seg-card{break-inside:avoid}}
+#seguimiento{margin-block:2rem 4rem;padding:1.2rem;border:1px solid #d6ddd0;border-radius:1rem;background:#f0f2e9}
+#seguimiento h2{margin:0 0 .35rem;font:1.55rem Georgia,serif}
+#seguimiento p{margin:0;color:#435748}
+.mv{border-top:1px solid #d6ddd0;margin-top:1rem;padding-top:1rem}
+.mv h3{margin:0;font:1.6rem Georgia,serif}
+.mv .mv-note{margin:.3rem 0 .85rem;color:#435748;font-size:.86rem}
+.mv .mv-resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.4rem;margin:0 0 .8rem}
+.mv .mv-resumen>div{background:#eef1e8;border:0;border-radius:.5rem;padding:.5rem;}
+.mv label{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-weight:650}
+.mv select{border:1px solid #a1af9e;border-radius:.5rem;padding:.4rem;background:#fffdf8;color:#183e30;font:inherit}
+.mv .mv-lista{display:grid;gap:.65rem;margin-top:.55rem}
+.mv-card{border:1px solid #d1dbcf;border-radius:.75rem;padding:.7rem;background:#fffdf8}
+.mv-card h4{margin:0 0 .4rem;font-size:.97rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+.mv-card h4 span{background:#e6eee3;color:#214630;border-radius:2rem;padding:.12rem .48rem}
+.mv-card p{margin:.2rem 0;color:#435748;font-size:.87rem}
+.mv-card details{margin-top:.5rem}
+.mv-card summary{cursor:pointer;color:#234a34;font-weight:700}
+.mv-card ol{padding-left:1.35rem;margin:.45rem 0;color:#435748;font-size:.88rem}
+.mv-card li{padding-block:.17rem}
+.mv-chip{color:#365545;font-weight:650;font-size:.85rem;margin:0 0 .55rem}
+#detalle{max-height:calc(100dvh - 2rem);overflow:auto}
+@media (max-width:650px){.navegacion nav{flex-wrap:wrap;justify-content:flex-start;column-gap:.85rem;row-gap:0}}
 </style></head>
 <body>
 <a class="salto" href="#catalogo">Saltar al catálogo</a>
@@ -76,23 +65,14 @@
 <label>Municipio<select id="municipio"><option value="">Todos los municipios</option></select></label>
 <label>Ordenar<select id="orden"><option value="destacados">Destacados</option><option value="producto">Producto A–Z</option><option value="precio">Precio unitario menor</option></select></label>
 </div>
+<div id="filtro-movimientos" class="controles"><label>Estado de movimientos<select id="movimiento-estado"></select></label></div>
 <div class="resultados"><p id="estado" role="status"></p><button id="limpiar" class="texto-boton" type="button" hidden>Limpiar filtros</button></div>
 <div class="tarjetas" id="tarjetas"></div>
 <div class="mas"><button type="button" id="mas" hidden>Mostrar más <span aria-hidden="true">↓</span></button></div>
 <noscript>Activa JavaScript para explorar y filtrar el catálogo.</noscript>
 </section>
-<section id="seguimiento" class="marco seg" aria-labelledby="titulo-seguimiento">
-<div class="seg-intro"><div><div class="ceja"><i></i> DESPUÉS DEL ACUERDO</div><h2 id="titulo-seguimiento">Seguimiento de compras</h2><p>Revisa qué se acordó, quién mueve la compra y cuándo se confirma la recepción. El pago se muestra por separado.</p></div><aside><strong>Vista de ejemplo</strong><span>3 operaciones ficticias · sin pagos ni entregas reales</span></aside></div>
-<div class="seg-grid"><article class="seg-card"><header class="seg-cardtop"><span class="seg-folio">HD-101</span><span class="seg-status estado-0">Acuerdo confirmado</span></header>
- <h3>Lechuga romana</h3><p class="seg-ruta">Atlixco → Puebla</p><div class="seg-acuerdo"><div><span>Acuerdo</span><p>48 piezas · $15 por pieza</p></div><strong>$720 MXN</strong></div>
- <dl class="seg-roles"><div><dt>Recoge</dt><dd>Comprador · en el punto acordado</dd></div><div><dt>Entrega</dt><dd>Productor · entrega en el punto acordado</dd></div></dl><ol class="seg-linea" aria-label="Etapas de la compra"><li class="hecho" aria-current="step"><span class="seg-marca" aria-hidden="true">✓</span><div><strong>Acuerdo</strong><p>Precio y cantidad aceptados por ambas partes.</p></div></li><li class="pendiente"><span class="seg-marca" aria-hidden="true"></span><div><strong>Recolección</strong><p>Por confirmar fecha y punto de recolección.</p></div></li><li class="pendiente"><span class="seg-marca" aria-hidden="true"></span><div><strong>En camino</strong><p>Pendiente.</p></div></li><li class="pendiente"><span class="seg-marca" aria-hidden="true"></span><div><strong>Recepción</strong><p>Pendiente de recibir.</p></div></li></ol>
- <div class="seg-pago estado-0"><span>Pago</span><strong>Pendiente</strong><p>Todavía no hay comprobación de pago.</p></div></article><article class="seg-card"><header class="seg-cardtop"><span class="seg-folio">HD-102</span><span class="seg-status estado-2">En camino</span></header>
- <h3>Chile poblano</h3><p class="seg-ruta">Izúcar de Matamoros → Atlixco</p><div class="seg-acuerdo"><div><span>Acuerdo</span><p>32 kg · $43 por kg</p></div><strong>$1,376 MXN</strong></div>
- <dl class="seg-roles"><div><dt>Recoge</dt><dd>Transportista · en origen</dd></div><div><dt>Entrega</dt><dd>Transportista · en el local del comprador</dd></div></dl><ol class="seg-linea" aria-label="Etapas de la compra"><li class="hecho"><span class="seg-marca" aria-hidden="true">✓</span><div><strong>Acuerdo</strong><p>Precio y cantidad confirmados.</p></div></li><li class="hecho"><span class="seg-marca" aria-hidden="true">✓</span><div><strong>Recolección</strong><p>El transportista recogió el pedido.</p></div></li><li class="curso" aria-current="step"><span class="seg-marca" aria-hidden="true">•</span><div><strong>En camino</strong><p>Entrega acordada: 16:00–17:00.</p></div></li><li class="pendiente"><span class="seg-marca" aria-hidden="true"></span><div><strong>Recepción</strong><p>Pendiente de confirmar recepción.</p></div></li></ol>
- <div class="seg-pago estado-2"><span>Pago</span><strong>Comprobante por revisar</strong><p>El comprador reportó el pago; aún no está verificado.</p></div></article><article class="seg-card"><header class="seg-cardtop"><span class="seg-folio">HD-103</span><span class="seg-status estado-4">Entregado</span></header>
- <h3>Jitomate saladette</h3><p class="seg-ruta">Aquixtla → Puebla</p><div class="seg-acuerdo"><div><span>Acuerdo</span><p>60 kg · $24 por kg</p></div><strong>$1,440 MXN</strong></div>
- <dl class="seg-roles"><div><dt>Recoge</dt><dd>Productor · desde su centro de empaque</dd></div><div><dt>Entrega</dt><dd>Productor · en el punto acordado</dd></div></dl><ol class="seg-linea" aria-label="Etapas de la compra"><li class="hecho"><span class="seg-marca" aria-hidden="true">✓</span><div><strong>Acuerdo</strong><p>Precio y cantidad confirmados.</p></div></li><li class="hecho"><span class="seg-marca" aria-hidden="true">✓</span><div><strong>Recolección</strong><p>El productor retiró la carga del empaque.</p></div></li><li class="hecho"><span class="seg-marca" aria-hidden="true">✓</span><div><strong>En camino</strong><p>El pedido llegó al punto acordado.</p></div></li><li class="hecho" aria-current="step"><span class="seg-marca" aria-hidden="true">✓</span><div><strong>Recepción</strong><p>El comprador confirmó que recibió los 60 kg.</p></div></li></ol>
- <div class="seg-pago estado-4"><span>Pago</span><strong>Pago confirmado</strong><p>Confirmación simulada; no se procesó dinero.</p></div></article></div></section></main>
+<section id="seguimiento" class="marco" aria-labelledby="titulo-seguimiento"><h2 id="titulo-seguimiento">Seguimiento de compras</h2><p>Los movimientos viven en cada publicación. En el catálogo, filtra por estado y abre <strong>Ver detalle</strong> para consultar las cantidades, el recorrido y el pago de ejemplo. <a href="#filtro-movimientos">Ir a los filtros</a>.</p></section></main>
 <footer><div class="marco pie"><div><strong>HuertaWeb</strong><p>Un proyecto de mercado agrícola local.</p></div><a href="#titular">Volver al inicio ↑</a></div></footer>
 <dialog id="detalle" aria-labelledby="titulo-detalle"><form method="dialog"><button class="cerrar" type="submit" aria-label="Cerrar detalle">×</button></form><div id="contenido-detalle"></div></dialog>
 </body></html>
+
